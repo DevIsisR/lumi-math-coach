@@ -5,7 +5,6 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { toast } from 'sonner';
-import { authApi } from '@/lib/api';
 import { Sparkles } from 'lucide-react';
 
 const Login = () => {
@@ -18,20 +17,23 @@ const Login = () => {
     e.preventDefault();
     setIsLoading(true);
 
-    try {
-      const { data } = await authApi.login(email, password);
-      localStorage.setItem('token', data.token);
-      localStorage.setItem('userId', data.user_id);
-      localStorage.setItem('userName', data.nombre);
+    // Simular delay de red
+    setTimeout(() => {
+      // Mock data - cualquier email/password funcionará
+      const mockData = {
+        token: 'mock_jwt_token_' + Date.now(),
+        user_id: 'user_mock_123',
+        nombre: email.split('@')[0] || 'Estudiante'
+      };
+
+      localStorage.setItem('token', mockData.token);
+      localStorage.setItem('userId', mockData.user_id);
+      localStorage.setItem('userName', mockData.nombre);
       
-      toast.success(`¡Bienvenido, ${data.nombre}!`);
-      navigate('/dashboard');
-    } catch (error) {
-      toast.error('Error al iniciar sesión. Verifica tus credenciales.');
-      console.error('Login error:', error);
-    } finally {
+      toast.success(`¡Bienvenido, ${mockData.nombre}!`);
       setIsLoading(false);
-    }
+      navigate('/dashboard');
+    }, 800);
   };
 
   return (
