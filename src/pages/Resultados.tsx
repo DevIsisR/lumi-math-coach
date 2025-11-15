@@ -27,12 +27,31 @@ const Resultados = () => {
         return;
       }
 
-      const response = await resultadosApi.getResultados(actividadId, userId);
-      setData(response.data);
+      // Mock data para resultados
+      setTimeout(() => {
+        const mockData: ResultadosData = {
+          actividad_id: actividadId!,
+          calificacion_final: 17,
+          feedback_general: '¡Terminaste la actividad! Has demostrado una gran mejora en el despeje de variables y la interpretación de problemas. Sigue reforzando la comprobación de resultados.',
+          datos_radar: {
+            labels: ['Interpretación', 'Cálculo', 'Despeje', 'Comprobación'],
+            datasets: [
+              {
+                label: 'Tus Competencias',
+                data: [90, 75, 85, 65],
+                fill: true,
+                backgroundColor: 'rgba(59, 130, 246, 0.2)',
+                borderColor: 'rgb(59, 130, 246)'
+              }
+            ]
+          }
+        };
+        setData(mockData);
+        setIsLoading(false);
+      }, 600);
     } catch (error) {
       toast.error('Error al cargar los resultados');
       console.error('Resultados error:', error);
-    } finally {
       setIsLoading(false);
     }
   };

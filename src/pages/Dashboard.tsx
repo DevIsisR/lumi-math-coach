@@ -28,12 +28,38 @@ const Dashboard = () => {
         return;
       }
 
-      const response = await dashboardApi.getDashboard(userId);
-      setData(response.data);
+      // Mock data para el dashboard
+      setTimeout(() => {
+        const mockData: DashboardData = {
+          user_id: userId,
+          nombre: userName,
+          competencias: [
+            { id: 'comp_1', nombre: 'Álgebra' },
+            { id: 'comp_2', nombre: 'Geometría' },
+            { id: 'comp_3', nombre: 'Aritmética' },
+            { id: 'comp_4', nombre: 'Estadística' },
+            { id: 'comp_5', nombre: 'Trigonometría' },
+            { id: 'comp_6', nombre: 'Cálculo' }
+          ],
+          progreso_general: 68,
+          notas_recientes: [
+            { id: 'clase_101', nombre_clase: 'Ecuaciones Lineales', nota: 18 },
+            { id: 'clase_102', nombre_clase: 'Polinomios', nota: 15 },
+            { id: 'clase_103', nombre_clase: 'Fracciones', nota: 12 },
+            { id: 'clase_104', nombre_clase: 'Geometría Básica', nota: 16 }
+          ],
+          cursos_a_reforzar: [
+            'Fracciones Algebraicas',
+            'Trigonometría Básica',
+            'Factorización'
+          ]
+        };
+        setData(mockData);
+        setIsLoading(false);
+      }, 600);
     } catch (error) {
       toast.error('Error al cargar el dashboard');
       console.error('Dashboard error:', error);
-    } finally {
       setIsLoading(false);
     }
   };

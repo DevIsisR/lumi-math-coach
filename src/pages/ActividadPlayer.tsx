@@ -32,12 +32,23 @@ const ActividadPlayer = () => {
         return;
       }
 
-      const response = await actividadesApi.getActividad(actividadId);
-      setData(response.data);
+      // Mock data para la actividad
+      setTimeout(() => {
+        const mockData: ActividadData = {
+          actividad_id: actividadId!,
+          titulo: 'Actividad 2: Problemas Aplicados',
+          preguntas: [
+            { id: 'p1', enunciado: 'Si 2x + 5 = 15, ¿cuál es el valor de x?' },
+            { id: 'p2', enunciado: 'María tiene el doble de la edad de Juan. Si la suma de sus edades es 30, ¿qué edad tiene Juan?' },
+            { id: 'p3', enunciado: 'Resuelve para y: 3y - 2 = 10' }
+          ]
+        };
+        setData(mockData);
+        setIsLoading(false);
+      }, 400);
     } catch (error) {
       toast.error('Error al cargar la actividad');
       console.error('Actividad error:', error);
-    } finally {
       setIsLoading(false);
     }
   };
@@ -51,33 +62,25 @@ const ActividadPlayer = () => {
   };
 
   const handleSubmit = async () => {
-    if (!selectedFile || !data || !actividadId) {
-      toast.error('Por favor selecciona un archivo');
+    if (!selectedFile) {
+      toast.error('Por favor sube una foto de tu respuesta');
       return;
     }
 
     setIsSubmitting(true);
 
-    try {
-      const userId = localStorage.getItem('userId');
-      const formData = new FormData();
-      formData.append('file', selectedFile);
-      formData.append('metadata', JSON.stringify({
-        user_id: userId,
-        actividad_id: actividadId,
-        pregunta_id: data.preguntas[currentQuestion].id,
-        tipo_input: selectedFile.type.startsWith('image/') ? 'foto' : 'audio',
-      }));
-
-      const response = await respuestasApi.submitRespuesta(formData);
-      setFeedback(response.data);
+    // Mock respuesta de IA
+    setTimeout(() => {
+      const mockFeedback: FeedbackResponse = {
+        feedback_text: '¡Gran trabajo al plantear la ecuación! Noté que tu procedimiento está muy bien estructurado. El despeje de la variable lo hiciste correctamente. ¡Sigue así, la práctica constante es la clave para dominar estos conceptos!',
+        feedback_audio_base64: '', // En producción vendría el audio real
+        is_correct: Math.random() > 0.3 ? 'correcto' : 'parcial'
+      };
+      
+      setFeedback(mockFeedback);
       setShowFeedback(true);
-    } catch (error) {
-      toast.error('Error al enviar la respuesta');
-      console.error('Submit error:', error);
-    } finally {
       setIsSubmitting(false);
-    }
+    }, 2000);
   };
 
   const handleNextQuestion = () => {

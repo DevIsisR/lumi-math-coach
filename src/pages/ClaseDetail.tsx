@@ -26,12 +26,24 @@ const ClaseDetail = () => {
         return;
       }
 
-      const response = await clasesApi.getClase(claseId, userId);
-      setData(response.data);
+      // Mock data para la clase
+      setTimeout(() => {
+        const mockData: ClaseData = {
+          clase_id: claseId!,
+          nombre: 'Ecuaciones Lineales',
+          descripcion: 'Aprende a resolver ecuaciones de primer grado con una variable, aplicando las propiedades de la igualdad.',
+          actividades: [
+            { id: 'act_1', titulo: 'Actividad 1: Despejando X', estado: 'Calificada' },
+            { id: 'act_2', titulo: 'Actividad 2: Problemas Aplicados', estado: 'Pendiente' },
+            { id: 'act_3', titulo: 'Actividad 3: Reto Final', estado: 'Pendiente' }
+          ]
+        };
+        setData(mockData);
+        setIsLoading(false);
+      }, 500);
     } catch (error) {
       toast.error('Error al cargar la clase');
       console.error('Clase error:', error);
-    } finally {
       setIsLoading(false);
     }
   };
